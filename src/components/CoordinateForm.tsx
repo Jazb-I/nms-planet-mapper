@@ -185,6 +185,7 @@ const CoordinateForm: React.FC = () => {
                 <MenuItem value="energy">⚡ Energy</MenuItem>
                 <MenuItem value="gas">💨 Gas</MenuItem>
                 <MenuItem value="mineral">💎 Mineral</MenuItem>
+                <MenuItem value="deposito_curioso">🔮 Depósito Curioso</MenuItem>
               </Select>
             </FormControl>
 

@@ -1,5 +1,5 @@
 // Types for the coordinate tracker application
-export type CoordinateType = 'energy' | 'gas' | 'mineral';
+export type CoordinateType = 'energy' | 'gas' | 'mineral' | 'deposito_curioso';
 export type CoordinateClass = 'S' | 'A' | 'B' | 'C' | '?';
 
 export interface Coordinate {
@@ -67,13 +67,15 @@ export interface CoordinateContextType {
 export const COORDINATE_TYPE_COLORS: Record<CoordinateType, string> = {
   energy: '#FF6B35', // Orange-red
   gas: '#4ECDC4',    // Teal
-  mineral: '#45B7D1' // Blue
+  mineral: '#45B7D1', // Blue
+  deposito_curioso: '#F39C00' // Purple
 };
 
 export const COORDINATE_TYPE_LABELS: Record<CoordinateType, string> = {
   energy: 'Energy',
   gas: 'Gas',
-  mineral: 'Mineral'
+  mineral: 'Mineral',
+  deposito_curioso: 'Depósito Curioso'
 };
 
 // Color mapping for coordinate classes
