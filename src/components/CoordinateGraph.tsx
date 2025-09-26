@@ -33,15 +33,21 @@ const CoordinateGraph: React.FC = () => {
       ]
     : [];
 
-  // Calculate axis ranges with padding
+  // Calculate axis ranges with padding, aligned to 0.5 grid steps
   const getAxisRange = (values: number[], defaultRange: number = 10) => {
     if (values.length === 0) return [-defaultRange, defaultRange];
 
     const min = Math.min(...values);
     const max = Math.max(...values);
-    const padding = Math.max(1, (max - min) * 0.1);
+    const padding = Math.max(0.5, (max - min) * 0.1);
 
-    return [min - padding, max + padding];
+    // Round to nearest 0.5 to align with grid
+    const roundToHalf = (num: number) => Math.round(num * 2) / 2;
+    
+    return [
+      roundToHalf(min - padding),
+      roundToHalf(max + padding)
+    ];
   };
 
   const allXValues = [
@@ -106,6 +112,7 @@ const CoordinateGraph: React.FC = () => {
                 label: "X Coordinate",
                 min: xAxisRange[0],
                 max: xAxisRange[1],
+                tickMinStep: 0.5,
               },
             ]}
             yAxis={[
@@ -113,6 +120,7 @@ const CoordinateGraph: React.FC = () => {
                 label: "Y Coordinate",
                 min: yAxisRange[0],
                 max: yAxisRange[1],
+                tickMinStep: 0.5,
               },
             ]}
             grid={{ horizontal: true, vertical: true }}
