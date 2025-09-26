@@ -4,6 +4,7 @@ import {
   Delete as DeleteIcon,
   MyLocation as LocationIcon,
   Edit as EditIcon,
+  Warning as WarningIcon,
 } from "@mui/icons-material";
 import { useCoordinates } from "../context/CoordinateContext";
 import {
@@ -65,6 +66,12 @@ const CoordinateList: React.FC = () => {
       const units = distance * 1000;
       return units.toFixed(0);
     }
+  };
+
+  const isCoordinateTooFar = (coord: Coordinate): boolean => {
+    if (!centroid || !sphereData.radius) return false;
+    const distance = calculateHaversineDistance(coord, sphereData.radius);
+    return distance > 1000; // More than 1000 units from basement
   };
 
   const handleEditClick = (coordinate: Coordinate) => {
@@ -181,6 +188,24 @@ const CoordinateList: React.FC = () => {
                             sx={{ fontWeight: "bold" }}
                           />
                         )}
+                        {isCoordinateTooFar(coord) && (
+                          <Chip
+                            icon={<WarningIcon />}
+                            label="Far from Base"
+                            size="small"
+                            color="error"
+                            variant="filled"
+                            sx={{ 
+                              fontWeight: "bold",
+                              animation: "pulse 2s infinite",
+                              "@keyframes pulse": {
+                                "0%": { opacity: 1 },
+                                "50%": { opacity: 0.7 },
+                                "100%": { opacity: 1 },
+                              },
+                            }}
+                          />
+                        )}
                       </Box>
 
                       {/* Coordinates */}
@@ -212,6 +237,9 @@ const CoordinateList: React.FC = () => {
                               component="span"
                               variant="body2"
                               fontWeight="bold"
+                              sx={{
+                                color: isCoordinateTooFar(coord) ? 'error.main' : 'inherit',
+                              }}
                             >
                               {formatDistance(
                                 calculateHaversineDistance(
@@ -221,6 +249,7 @@ const CoordinateList: React.FC = () => {
                                 true
                               )}{" "}
                               u
+                              {isCoordinateTooFar(coord) && " ⚠️"}
                             </Typography>
                           </Typography>
                         </>
