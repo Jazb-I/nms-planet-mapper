@@ -82,29 +82,32 @@ const CoordinateList: React.FC = () => {
       <Paper
         elevation={3}
         sx={{
-          p: 3,
+          p: 0,
           height: "600px",
           overflow: "auto",
           display: "flex",
           flexDirection: "column",
+          flexGrow: 1,
         }}
       >
-        <Typography variant="h6" gutterBottom>
-          Coordinates ({coordinates.length})
-        </Typography>
+        <Box sx={{ p: 3 }}>
+          <Typography variant="h6" gutterBottom>
+            Coordinates ({coordinates.length})
+          </Typography>
 
-        {centroid && (
-          <Box sx={{ mb: 2 }}>
-            <Chip
-              icon={<LocationIcon />}
-              label={`Basement: (${formatCoordinate(
-                centroid.x
-              )}, ${formatCoordinate(centroid.y)})`}
-              color="primary"
-              variant="outlined"
-            />
-          </Box>
-        )}
+          {centroid && (
+            <Box>
+              <Chip
+                icon={<LocationIcon />}
+                label={`Basement: (${formatCoordinate(
+                  centroid.x
+                )}, ${formatCoordinate(centroid.y)})`}
+                color="primary"
+                variant="outlined"
+              />
+            </Box>
+          )}
+        </Box>
 
         <Box sx={{ flex: 1, overflow: "auto" }}>
           {coordinates.length === 0 ? (
@@ -117,7 +120,15 @@ const CoordinateList: React.FC = () => {
               coordinates.
             </Typography>
           ) : (
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 2,
+                p: 3,
+                pt: 0,
+              }}
+            >
               {coordinates.map((coord) => (
                 <Paper
                   key={coord.id}
@@ -187,24 +198,32 @@ const CoordinateList: React.FC = () => {
 
                       {/* Distance info */}
                       {centroid && sphereData.radius && (
-                        <Typography
-                          variant="body2"
-                          color="text.secondary"
-                          sx={{
-                            mb: 0.5,
-                            fontStyle: "italic",
-                          }}
-                        >
-                          Distance from center:{" "}
-                          {formatDistance(
-                            calculateHaversineDistance(
-                              coord,
-                              sphereData.radius
-                            ),
-                            true
-                          )}{" "}
-                          u
-                        </Typography>
+                        <>
+                          <Typography
+                            variant="body2"
+                            color="text.secondary"
+                            sx={{
+                              mb: 0.5,
+                              fontStyle: "italic",
+                            }}
+                          >
+                            Base distance: {" "}
+                            <Typography
+                              component="span"
+                              variant="body2"
+                              fontWeight="bold"
+                            >
+                              {formatDistance(
+                                calculateHaversineDistance(
+                                  coord,
+                                  sphereData.radius
+                                ),
+                                true
+                              )}{" "}
+                              u
+                            </Typography>
+                          </Typography>
+                        </>
                       )}
 
                       {/* Timestamp */}

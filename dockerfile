@@ -11,7 +11,7 @@ RUN npm install -g vite
 COPY package*.json ./
 
 # Install dependencies
-RUN npm install
+RUN npm ci
 
 # Copy all files
 COPY . .

@@ -37,17 +37,28 @@ function App() {
             </Typography>
           </Box>
 
-          <Grid flexDirection="row" display="flex" gap={3}>
-            <Grid item sx={12} lg={4}>
-              <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
-                <CoordinateForm />
-                <CoordinateList />
-              </Box>
-            </Grid>
-            <Grid item flexGrow={1} backgroundColor="#f5f5f5" padding={2} borderRadius={2}>
+          <Box
+            display="flex"
+            gap={3}
+            flexDirection={{ xs: "column", md: "row" }}
+            backgroundColor="#f5f5f5"
+          >
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 3,
+                flex: 1,
+                alignSelf: "stretch",
+              }}
+            >
+              <CoordinateForm />
+              <CoordinateList />
+            </Box>
+            <Box flex={{ xs: "1", md: "2" }}>
               <CoordinateGraph />
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
         </Box>
       </CoordinateProvider>
     </ThemeProvider>

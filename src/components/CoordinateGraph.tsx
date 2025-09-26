@@ -17,6 +17,7 @@ const CoordinateGraph: React.FC = () => {
       x: coord.x,
       y: coord.y,
       id: coord.id,
+      label: coord.label,
     });
     return acc;
   }, {} as Record<CoordinateType, GraphPoint[]>);
@@ -25,8 +26,8 @@ const CoordinateGraph: React.FC = () => {
   const centroidData: GraphPoint[] = centroid
     ? [
         {
-          x: centroid.x,
-          y: centroid.y,
+          x: centroid.x.toFixed(2),
+          y: centroid.y.toFixed(2),
           id: "centroid",
         },
       ]
