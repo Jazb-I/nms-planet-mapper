@@ -18,8 +18,12 @@ export interface Centroid {
 }
 
 export interface SphereData {
-  name?: string;
-  radius?: number; // in kilometers
+  id: string;
+  name: string;
+  radius?: number; // in units
+  coordinates: Coordinate[];
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export interface CoordinateFormData {
@@ -34,6 +38,17 @@ export interface GraphPoint {
 }
 
 export interface CoordinateContextType {
+  // Current sphere data
+  currentSphere: SphereData | null;
+  spheres: SphereData[];
+  
+  // Sphere management
+  createSphere: (name: string, radius?: number) => void;
+  selectSphere: (sphereId: string) => void;
+  deleteSphere: (sphereId: string) => void;
+  updateSphereData: (sphereId: string, name: string, radius?: number) => void;
+  
+  // Coordinate operations (work on current sphere)
   coordinates: Coordinate[];
   addCoordinate: (x: number, y: number, type: CoordinateType, coordinateClass?: CoordinateClass, label?: string) => void;
   editCoordinate: (id: string, x: number, y: number, type: CoordinateType, coordinateClass: CoordinateClass, label?: string) => void;
@@ -41,8 +56,10 @@ export interface CoordinateContextType {
   clearCoordinates: () => void;
   importCoordinates: (coordinates: Coordinate[]) => void;
   exportCoordinates: () => string;
-  sphereData: SphereData;
-  setSphereData: (data: SphereData) => void;
+  
+  // Legacy support
+  sphereData: SphereData | null;
+  setSphereData: (data: Partial<SphereData>) => void;
   centroid: Centroid | null;
 }
 
@@ -61,9 +78,9 @@ export const COORDINATE_TYPE_LABELS: Record<CoordinateType, string> = {
 
 // Color mapping for coordinate classes
 export const COORDINATE_CLASS_COLORS: Record<CoordinateClass, string> = {
-  'S': '#FFD700', // Gold
-  'A': '#32CD32', // Lime Green  
-  'B': '#FFA500', // Orange
-  'C': '#FF4500', // Red Orange
+  'S': '#F39C00', // Gold
+  'A': '#9D44D0', // Purple
+  'B': '#1466CF', // Blue
+  'C': '#3CAE88', // Green
   '?': '#808080'  // Gray
 };

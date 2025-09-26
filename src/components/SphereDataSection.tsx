@@ -16,10 +16,16 @@ import { ExpandMore as ExpandMoreIcon, ExpandLess as ExpandLessIcon } from '@mui
 import { useCoordinates } from '../context/CoordinateContext';
 
 const SphereDataSection: React.FC = () => {
-  const { sphereData, setSphereData, coordinates } = useCoordinates();
+  const { currentSphere, updateSphereData, coordinates } = useCoordinates();
   const [expanded, setExpanded] = useState(false);
-  const [tempName, setTempName] = useState(sphereData.name || '');
-  const [tempRadius, setTempRadius] = useState(sphereData.radius?.toString() || '');
+  const [tempName, setTempName] = useState(currentSphere?.name || '');
+  const [tempRadius, setTempRadius] = useState(currentSphere?.radius?.toString() || '');
+
+  // Update form fields when current sphere changes
+  React.useEffect(() => {
+    setTempName(currentSphere?.name || '');
+    setTempRadius(currentSphere?.radius?.toString() || '');
+  }, [currentSphere]);
   
   // Estimation states
   const [coord1X, setCoord1X] = useState('');
@@ -77,23 +83,26 @@ const SphereDataSection: React.FC = () => {
   };
 
   const handleSave = () => {
+    if (!currentSphere) return;
     const radius = tempRadius ? parseFloat(tempRadius) : undefined;
-    setSphereData({
-      name: tempName.trim() || undefined,
-      radius: radius && radius > 0 ? radius : undefined,
-    });
+    updateSphereData(
+      currentSphere.id,
+      tempName.trim() || currentSphere.name,
+      radius && radius > 0 ? radius : undefined
+    );
     setExpanded(false);
   };
 
   const handleCancel = () => {
-    setTempName(sphereData.name || '');
-    setTempRadius(sphereData.radius?.toString() || '');
+    setTempName(currentSphere?.name || '');
+    setTempRadius(currentSphere?.radius?.toString() || '');
     setExpanded(false);
   };
 
   const handleClear = () => {
-    setSphereData({});
-    setTempName('');
+    if (!currentSphere) return;
+    updateSphereData(currentSphere.id, currentSphere.name, undefined);
+    setTempName(currentSphere.name);
     setTempRadius('');
     setExpanded(false);
   };
@@ -103,9 +112,9 @@ const SphereDataSection: React.FC = () => {
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Typography variant="h6" component="div">
           Sphere Configuration
-          {sphereData.name && (
+          {currentSphere?.name && (
             <Typography variant="body2" color="text.secondary" component="span" sx={{ ml: 1 }}>
-              ({sphereData.name}{sphereData.radius ? `, radius: ${sphereData.radius} u` : ''})
+              ({currentSphere.name}{currentSphere.radius ? `, radius: ${currentSphere.radius} u` : ''})
             </Typography>
           )}
         </Typography>
@@ -292,9 +301,9 @@ const SphereDataSection: React.FC = () => {
             <Button variant="outlined" onClick={handleCancel}>
               Cancel
             </Button>
-            {(sphereData.name || sphereData.radius) && (
+            {currentSphere?.radius && (
               <Button variant="outlined" color="error" onClick={handleClear}>
-                Clear
+                Clear Radius
               </Button>
             )}
           </Box>

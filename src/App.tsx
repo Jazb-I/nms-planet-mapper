@@ -6,6 +6,7 @@ import CoordinateForm from "./components/CoordinateForm";
 import CoordinateList from "./components/CoordinateList";
 import CoordinateGraph from "./components/CoordinateGraph";
 import SphereDataSection from "./components/SphereDataSection";
+import SphereManager from "./components/SphereManager";
 
 const theme = createTheme({
   palette: {
@@ -25,9 +26,10 @@ function App() {
       <CssBaseline />
       <CoordinateProvider>
         <Box p={3}>
+          <SphereManager />
           <SphereDataSection />
 
-          <Box sx={{ textAlign: "center" }}>
+          <Box sx={{ textAlign: "center", mb: 3 }}>
             <Typography variant="h3" component="h1" gutterBottom>
               Coordinate Tracker
             </Typography>
@@ -41,7 +43,6 @@ function App() {
             display="flex"
             gap={3}
             flexDirection={{ xs: "column", md: "row" }}
-            backgroundColor="#f5f5f5"
           >
             <Box
               sx={{

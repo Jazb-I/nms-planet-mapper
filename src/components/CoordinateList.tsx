@@ -74,6 +74,8 @@ const CoordinateList: React.FC = () => {
     return distance > 1000; // More than 1000 units from basement
   };
 
+  const farCoordinatesCount = coordinates.filter(coord => isCoordinateTooFar(coord)).length;
+
   const handleEditClick = (coordinate: Coordinate) => {
     setEditingCoordinate(coordinate);
     setEditDialogOpen(true);
@@ -98,9 +100,29 @@ const CoordinateList: React.FC = () => {
         }}
       >
         <Box sx={{ p: 3 }}>
-          <Typography variant="h6" gutterBottom>
-            Coordinates ({coordinates.length})
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <Typography variant="h6" gutterBottom>
+              Coordinates ({coordinates.length})
+            </Typography>
+            {farCoordinatesCount > 0 && (
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                <WarningIcon sx={{ color: 'error.main', fontSize: '1.2rem' }} />
+                <Typography 
+                  variant="caption" 
+                  sx={{ 
+                    color: 'error.main', 
+                    fontWeight: 'bold',
+                    bgcolor: 'error.50',
+                    px: 1,
+                    py: 0.25,
+                    borderRadius: 1,
+                  }}
+                >
+                  {farCoordinatesCount} far from base
+                </Typography>
+              </Box>
+            )}
+          </Box>
 
           {centroid && (
             <Box>
@@ -176,7 +198,7 @@ const CoordinateList: React.FC = () => {
                           sx={{
                             backgroundColor:
                               COORDINATE_CLASS_COLORS[coord.class],
-                            color: coord.class === "?" ? "white" : "black",
+                            color: "white",
                             fontWeight: "bold",
                           }}
                         />
